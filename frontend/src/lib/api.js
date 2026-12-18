@@ -111,12 +111,6 @@ export const booksAPI = {
   list: (limit = 10, offset = 0) =>
     fetchAPI(`/books?limit=${limit}&offset=${offset}`),
 
-  create: (title, isbn = '', stock = 1) =>
-    fetchAPI('/books', {
-      method: 'POST',
-      body: JSON.stringify({ title, isbn, stock }),
-    }),
-
   getById: (id) =>
     fetchAPI(`/books/${id}`),
 
@@ -143,16 +137,6 @@ export const membersAPI = {
   list: (limit = 10, offset = 0) =>
     fetchAPI(`/members?limit=${limit}&offset=${offset}`),
 
-  create: (fullName, email, phone = '') =>
-    fetchAPI('/members', {
-      method: 'POST',
-      body: JSON.stringify({
-        full_name: fullName,
-        email,
-        phone,
-      }),
-    }),
-
   getById: (id) =>
     fetchAPI(`/members/${id}`),
 };
@@ -166,11 +150,6 @@ export const loansAPI = {
         book_id: bookId,
         member_id: memberId,
       }),
-    }),
-
-  return: (loanId) =>
-    fetchAPI(`/loans/${loanId}/return`, {
-      method: 'PATCH',
     }),
 
   listByMember: (memberId) =>

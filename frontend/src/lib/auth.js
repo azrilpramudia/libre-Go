@@ -146,15 +146,6 @@ function createAuthStore() {
       update((state) => ({ ...state, error: null }));
     },
 
-    /**
-     * Update member data (for profile updates, etc)
-     */
-    setMember: (member) => {
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('auth_member', JSON.stringify(member));
-      }
-      update((state) => ({ ...state, member }));
-    },
   };
 }
 
