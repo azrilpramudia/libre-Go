@@ -64,74 +64,74 @@
   }
 </script>
 
-<main class="min-h-screen bg-slate-50 text-slate-900">
-  <div class="mx-auto max-w-7xl px-5 py-5 sm:px-8">
+<main class="min-h-screen bg-page text-navy">
+  <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
     <Navbar />
     <header class="mb-7 mt-10">
       <div>
-        <p class="text-sm font-semibold text-blue-600">Perluas koleksi</p>
-        <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Import buku</h1>
-        <p class="mt-2 text-sm text-slate-500">Cari buku di OpenLibrary lalu tambahkan ke koleksi.</p>
+        <p class="text-sm font-semibold text-primary">Perluas koleksi</p>
+        <h1 class="text-headline-lg mt-1 text-navy">Impor buku</h1>
+        <p class="mt-2 text-body-md text-muted">Cari buku di OpenLibrary lalu tambahkan ke koleksi.</p>
       </div>
-      <Link to="/koleksi" class="inline-flex w-fit rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
+      <Link to="/koleksi" class="btn btn-secondary w-fit">
         Kembali ke koleksi
       </Link>
     </header>
 
-    <form onsubmit={searchBooks} class="mb-7 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:p-5">
+    <form onsubmit={searchBooks} class="mb-7 flex flex-col gap-3 card p-4 sm:flex-row sm:p-5">
       <label for="book-search" class="sr-only">Judul buku</label>
       <input
         id="book-search"
         bind:value={title}
         required
         placeholder="Masukkan judul buku..."
-        class="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+        class="input min-w-0 flex-1 px-4 py-3"
       />
       <button
         type="submit"
         disabled={isSearching || !title.trim()}
-        class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"
+        class="btn btn-primary"
       >
         {isSearching ? "Mencari..." : "Cari Buku"}
       </button>
     </form>
 
     {#if notification}
-      <p role="status" class="mb-5 rounded-xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm font-medium text-blue-800">{notification}</p>
+      <p role="status" class="mb-5 rounded-md border border-badge-borrowed bg-soft-blue px-5 py-4 text-sm font-medium text-navy">{notification}</p>
     {/if}
     {#if errorMessage}
-      <p role="alert" class="mb-5 rounded-xl border border-red-100 bg-red-50 px-5 py-4 text-sm font-medium text-red-700">{errorMessage}</p>
+      <p role="alert" class="mb-5 rounded-md border border-badge-overdue bg-badge-overdue px-5 py-4 text-sm font-medium text-on-badge-overdue">{errorMessage}</p>
     {/if}
 
     {#if results.length}
       <div class="grid gap-4 md:grid-cols-2">
         {#each results as result (result.key)}
-          <article class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div class="h-36 w-24 shrink-0 overflow-hidden rounded-xl bg-blue-50">
+          <article class="flex gap-4 card p-4">
+            <div class="h-36 w-24 shrink-0 overflow-hidden rounded-md bg-soft-blue">
               {#if result.cover_i}
                 <img src={coverUrl(result.cover_i)} alt={`Sampul ${result.title}`} class="h-full w-full object-cover" />
               {:else}
-                <div class="flex h-full items-center justify-center text-4xl text-blue-300" aria-hidden="true">▤</div>
+                <div class="flex h-full items-center justify-center text-4xl text-primary/40" aria-hidden="true">▤</div>
               {/if}
             </div>
             <div class="flex min-w-0 flex-1 flex-col items-start">
-              <h2 class="text-base font-semibold leading-6 text-slate-900">{result.title}</h2>
-              <p class="mt-1 text-sm text-slate-600">{result.author_name?.join(", ") || "Penulis tidak diketahui"}</p>
+              <h2 class="text-base font-semibold leading-6 text-navy">{result.title}</h2>
+              <p class="mt-1 text-body-md text-muted">{result.author_name?.join(", ") || "Penulis tidak diketahui"}</p>
               {#if result.isbn?.length}
-                <p class="mt-2 text-xs text-slate-500">ISBN: {result.isbn[0]}</p>
+                <p class="mt-2 text-xs text-muted">ISBN: {result.isbn[0]}</p>
               {/if}
               <button
                 type="button"
                 onclick={() => importBook(result)}
                 disabled={!result.key || importingKey !== "" || importedKeys.includes(result.key)}
-                class="mt-auto rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                class="btn btn-primary btn-sm mt-auto"
               >
                 {#if importingKey === result.key}
                   Mengimpor...
                 {:else if importedKeys.includes(result.key)}
                   Sudah Diimpor
                 {:else}
-                  Import ke Database
+                  Impor ke Database
                 {/if}
               </button>
             </div>
@@ -139,17 +139,17 @@
         {/each}
       </div>
     {:else if !isSearching && title.trim() && !errorMessage}
-      <p class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Belum ada hasil. Silakan cari judul buku.</p>
+      <p class="card p-8 text-center text-body-md text-muted">Belum ada hasil. Silakan cari judul buku.</p>
     {/if}
 
     {#if importedBooks.length}
       <section class="mt-12">
-        <h2 class="mb-4 text-xl font-bold text-slate-900">Buku yang baru diimpor</h2>
+        <h2 class="text-headline-md mb-4 text-navy">Buku yang baru diimpor</h2>
         <ul class="space-y-3">
           {#each importedBooks as book (book.id)}
-            <li class="rounded-xl border border-slate-200 bg-white p-4">
+            <li class="rounded-md border border-border bg-white p-4">
               <span class="font-bold">{book.title}</span>
-              <span class="ml-2 text-sm text-slate-500">Stok: {book.stock}</span>
+              <span class="ml-2 text-sm text-muted">Stok: {book.stock}</span>
             </li>
           {/each}
         </ul>
