@@ -3,6 +3,8 @@
   import { auth, currentMember, isAuthenticated } from "../lib/auth.js";
 
   let { searchQuery = $bindable("") } = $props();
+  let isMenuOpen = $state(false);
+  const path = window.location.pathname;
 
   function scrollToSection(sectionId) {
     const scroll = () =>
@@ -20,27 +22,25 @@
     scroll();
   }
 
+  function openSection(sectionId) {
+    isMenuOpen = false;
+    scrollToSection(sectionId);
+  }
+
   function logout() {
     auth.logout();
     navigate("/");
   }
 </script>
 
-<nav class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-6">
+<nav class="card flex flex-wrap items-center justify-between gap-x-2 gap-y-4 px-4 py-4 sm:gap-x-4 sm:px-6">
   <Link to="/" class="flex shrink-0 items-center gap-3" aria-label="PerpusFun, halaman utama">
     <img src="/logo-perpusfun-icon.png" alt="" class="h-10 w-10 shrink-0" />
-    <span class="text-lg font-bold tracking-tight text-slate-900">Perpus<span class="text-blue-600">Fun</span></span>
+    <span class="text-lg font-bold tracking-tight text-navy">Perpus<span class="text-primary">Fun</span></span>
   </Link>
 
-  <div class="order-3 flex w-full items-center gap-6 text-sm font-medium text-slate-600 sm:order-none sm:w-auto">
-    {#if $isAuthenticated}
-      <Link to="/koleksi" class="transition hover:text-blue-600">Koleksi Buku</Link>
-      <Link to="/dashboard" class="transition hover:text-blue-600">Peminjaman</Link>
-    {:else}
-      <Link to="/" class="transition hover:text-blue-600">Beranda</Link>
-      <button type="button" onclick={() => scrollToSection("tentang")} class="transition hover:text-blue-600">Tentang</button>
-      <button type="button" onclick={() => scrollToSection("keunggulan")} class="transition hover:text-blue-600">Keunggulan</button>
-    {/if}
+  <div class="hidden items-center gap-6 text-label-lg text-muted sm:flex">
+    {@render menu()}
   </div>
 
   <div class="ml-auto flex items-center gap-3">
@@ -51,24 +51,65 @@
           type="search"
           bind:value={searchQuery}
           placeholder="Cari buku..."
-          class="w-44 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-3 pr-9 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100 lg:w-56"
+          class="input w-44 py-2 pl-3 pr-9 lg:w-56"
         />
-        <span aria-hidden="true" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">⌕</span>
+        <span aria-hidden="true" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted">⌕</span>
       </label>
-      <Link to="/dashboard" class="hidden text-sm font-medium text-slate-600 transition hover:text-blue-600 sm:block">
+      <Link to="/dashboard" class="hidden text-sm font-medium text-muted transition hover:text-primary sm:block">
         {$currentMember?.full_name?.split(" ")[0] || "Akun"}
       </Link>
       <button
         type="button"
         onclick={logout}
-        class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+        class="btn btn-secondary hidden sm:inline-flex"
       >
         Keluar
       </button>
     {:else}
-      <Link to="/login" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">
+      <Link to="/login" class="btn btn-primary">
         Masuk
       </Link>
     {/if}
   </div>
+
+  <button
+    type="button"
+    class="btn btn-secondary btn-sm sm:hidden"
+    aria-expanded={isMenuOpen}
+    aria-controls="mobile-menu"
+    onclick={() => (isMenuOpen = !isMenuOpen)}
+  >
+    {isMenuOpen ? "Tutup" : "Menu"}
+  </button>
+
+  {#if isMenuOpen}
+    <div id="mobile-menu" class="motion-safe:animate-surface-enter flex w-full flex-col items-start gap-4 border-t border-border pt-4 text-label-lg text-muted sm:hidden">
+      {@render menu()}
+      {#if $isAuthenticated}
+        <input type="search" bind:value={searchQuery} aria-label="Cari buku" placeholder="Cari buku..." class="input w-full px-3 py-2" />
+        <button type="button" onclick={logout} class="btn btn-secondary w-full">Keluar</button>
+      {/if}
+    </div>
+  {/if}
 </nav>
+
+{#snippet navLink(to, label)}
+  <Link
+    {to}
+    aria-current={path === to ? "page" : undefined}
+    class="border-b-2 py-1 transition hover:text-primary {path === to ? 'border-primary text-primary' : 'border-transparent'}"
+  >
+    {label}
+  </Link>
+{/snippet}
+
+{#snippet menu()}
+  {#if $isAuthenticated}
+    {@render navLink("/koleksi", "Koleksi Buku")}
+    {@render navLink("/dashboard", "Peminjaman")}
+  {:else}
+    {@render navLink("/", "Beranda")}
+    <button type="button" onclick={() => openSection("tentang")} class="border-b-2 border-transparent py-1 transition hover:text-primary">Tentang</button>
+    <button type="button" onclick={() => openSection("keunggulan")} class="border-b-2 border-transparent py-1 transition hover:text-primary">Keunggulan</button>
+  {/if}
+{/snippet}

@@ -42,26 +42,26 @@
   }
 </script>
 
-<main class="min-h-screen bg-slate-50 text-slate-900">
-  <div class="mx-auto max-w-7xl px-5 py-5 sm:px-8">
+<main class="min-h-screen bg-page text-navy">
+  <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
     <Navbar />
     <header class="mb-8 mt-10 flex flex-wrap items-end justify-between gap-5">
       <div>
-        <p class="text-sm font-semibold text-blue-600">PerpusFun</p>
-        <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Koleksi buku</h1>
+        <p class="text-sm font-semibold text-primary">PerpusFun</p>
+        <h1 class="text-headline-lg mt-1 text-navy">Koleksi Buku</h1>
         {#if bukuTersedia.length}
-          <p class="mt-2 text-sm text-slate-500">Menampilkan {bukuTersedia.length} buku dari koleksi.</p>
+          <p class="mt-2 text-body-md text-muted">Menampilkan {bukuTersedia.length} buku dari koleksi.</p>
         {/if}
       </div>
-      <Link to="/books/import" class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
-        Import dari OpenLibrary
+      <Link to="/books/import" class="btn btn-secondary">
+        Impor dari OpenLibrary
       </Link>
     </header>
 
     {#if isLoading && bukuTersedia.length === 0}
-      <p class="rounded-2xl border border-slate-200 bg-white py-12 text-center text-sm text-slate-500">Memuat koleksi buku...</p>
+      <p class="card py-12 text-center text-body-md text-muted">Memuat koleksi buku...</p>
     {:else if errorMessage && bukuTersedia.length === 0}
-      <div role="alert" class="rounded-2xl border border-red-100 bg-red-50 p-5 text-center text-sm text-red-700">
+      <div role="alert" class="rounded-lg border border-badge-overdue bg-badge-overdue p-5 text-center text-sm text-on-badge-overdue">
         <p>{errorMessage}</p>
         <button onclick={() => loadBooks({ reset: true })} class="mt-3 font-semibold underline">Coba lagi</button>
       </div>
@@ -72,7 +72,7 @@
         {/each}
       </div>
       {#if errorMessage}
-        <div role="alert" class="mt-6 rounded-2xl border border-red-100 bg-red-50 p-4 text-center text-sm text-red-700">
+        <div role="alert" class="mt-6 rounded-lg border border-badge-overdue bg-badge-overdue p-4 text-center text-sm text-on-badge-overdue">
           <p>{errorMessage}</p>
           <button onclick={() => loadBooks()} class="mt-2 font-semibold underline">Coba lagi</button>
         </div>
@@ -82,16 +82,16 @@
           <button
             onclick={() => loadBooks()}
             disabled={isLoading}
-            class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"
+            class="btn btn-primary"
           >
             {isLoading ? "Memuat buku..." : "Muat lebih banyak"}
           </button>
         </div>
       {:else}
-        <p class="mt-8 text-center text-sm text-slate-500">Semua buku sudah ditampilkan.</p>
+        <p class="mt-8 text-center text-body-md text-muted">Semua buku sudah ditampilkan.</p>
       {/if}
     {:else}
-      <p class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">Belum ada buku di koleksi.</p>
+      <p class="card p-10 text-center text-body-md text-muted">Belum ada buku di koleksi.</p>
     {/if}
   </div>
 
