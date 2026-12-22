@@ -28,7 +28,7 @@
 
 <nav class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-6">
   <Link to="/" class="flex shrink-0 items-center gap-3" aria-label="PerpusFun, halaman utama">
-    <img src="/logo-perpusfun.svg" alt="" class="h-10 w-10 shrink-0" />
+    <img src="/logo-perpusfun-icon.png" alt="" class="h-10 w-10 shrink-0" />
     <span class="text-lg font-bold tracking-tight text-slate-900">Perpus<span class="text-blue-600">Fun</span></span>
   </Link>
 

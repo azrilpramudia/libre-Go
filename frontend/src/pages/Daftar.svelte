@@ -25,7 +25,7 @@
 <main class="flex min-h-screen items-center justify-center bg-slate-50 px-5 py-10 text-slate-900">
   <section class="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
     <Link to="/" class="inline-flex items-center gap-3" aria-label="Kembali ke halaman utama">
-      <img src="/logo-perpusfun.svg" alt="" class="h-10 w-10 shrink-0" />
+      <img src="/logo-perpusfun-icon.png" alt="" class="h-10 w-10 shrink-0" />
       <span class="text-lg font-bold tracking-tight">Perpus<span class="text-blue-600">Fun</span></span>
     </Link>
 
